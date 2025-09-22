@@ -16,7 +16,7 @@ export default function Cars() {
     const fetchCars = async () => {
       try {
         const token = localStorage.getItem('token');
-        const response = await axios.get('http://localhost:9000/api/admin/car', {
+        const response = await axios.get('http://localhost:9000/api/car', {
           headers: { Authorization: `Bearer ${token}` },
         });
         setCars(response.data);
@@ -44,7 +44,8 @@ export default function Cars() {
         type: 'CAR',
         itemId: selectedCar.id,
         numPersons,
-        totalAmount: selectedCar.price * numPersons,
+        totalAmount: Number(selectedCar.price) * Number(numPersons)
+,
       }, {
         headers: { Authorization: `Bearer ${token}` },
       });

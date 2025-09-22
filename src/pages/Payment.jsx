@@ -86,8 +86,23 @@ export default function Payment() {
     }
 
     setError('');
+
+    // ✅ Add: Save booking to localStorage (history)
+    const newBooking = {
+      name,
+      date,
+      members,
+      days,
+      totalAmount,
+      timestamp: new Date().toLocaleString(),
+    };
+    const history = JSON.parse(localStorage.getItem('bookingHistory')) || [];
+    history.push(newBooking);
+    localStorage.setItem('bookingHistory', JSON.stringify(history));
+
     alert(`Payment successful for ${name} - Total: ₹${totalAmount}`);
-    navigate('/');
+navigate('/');
+
   };
 
   return (

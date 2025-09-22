@@ -22,7 +22,7 @@ export default function Flights() {
     const fetchFlights = async () => {
       try {
         const token = localStorage.getItem('token');
-        const response = await axios.get('http://localhost:9000/api/admin/flight', {
+        const response = await axios.get('http://localhost:9000/api/flight', {
           headers: { Authorization: `Bearer ${token}` },
         });
         setFlights(response.data);
